@@ -1,3 +1,4 @@
+import "@fontsource/cinzel-decorative/700.css";
 import source from "../content/tarot.md?raw";
 import { board } from "./board";
 import "./style.css";

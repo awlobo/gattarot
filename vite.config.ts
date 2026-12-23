@@ -7,6 +7,7 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["icon.svg"],
+      workbox: { globPatterns: ["**/*.{js,css,html,woff2}"] },
       manifest: {
         name: "Gattarot",
         short_name: "Gattarot",

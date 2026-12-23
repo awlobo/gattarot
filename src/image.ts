@@ -21,8 +21,8 @@ function draw(spread: Spread, topic: Topic, picks: Pick[]): HTMLCanvasElement {
   let y = PAD;
 
   // Wraps the text to the image width and queues it for drawing.
-  function write(text: string, size: number, fill: string, weight = 400): void {
-    const font = `${weight} ${size}px system-ui, sans-serif`;
+  function write(text: string, size: number, fill: string, weight = 400, family = "system-ui, sans-serif"): void {
+    const font = `${weight} ${size}px ${family}`;
     ctx.font = font;
     for (const paragraph of text.split("\n")) {
       let line = "";
@@ -49,7 +49,7 @@ function draw(spread: Spread, topic: Topic, picks: Pick[]): HTMLCanvasElement {
   }
 
   const topicName = topics.find((t) => t.id === topic)!.name;
-  write("Gattarot", 64, color("--accent"), 700);
+  write("Gattarot", 64, color("--accent"), 700, '"Cinzel Decorative", serif');
   write(`${spread.name} · ${topicName} · ${new Date().toLocaleDateString("es")}`, 30, color("--muted"));
 
   picks.forEach(({ card, reversed }, index) => {
