@@ -1,4 +1,5 @@
 import source from "../content/tarot.md?raw";
+import { board } from "./board";
 import "./style.css";
 import { saveImage } from "./image";
 import { parseDeck, topics, type Card, type Topic } from "./schema";
@@ -52,7 +53,7 @@ function position(cards: Card[], index: number): HTMLElement {
   const pick = picks[index];
   const section = el(
     "section",
-    {},
+    { id: `position-${index}` },
     el("h2", {}, `${index + 1}. ${name}`),
     el("p", { className: "hint" }, meaning),
   );
@@ -108,6 +109,12 @@ function position(cards: Card[], index: number): HTMLElement {
   return section;
 }
 
+function showPosition(index: number): void {
+  const section = document.querySelector(`#position-${index}`)!;
+  section.scrollIntoView({ behavior: "smooth", block: "center" });
+  section.querySelector<HTMLInputElement>("input[type=search]")?.focus({ preventScroll: true });
+}
+
 function render(): void {
   const title = el("h1", {}, "Gattarot");
 
@@ -135,6 +142,7 @@ function render(): void {
         render();
       }),
     ),
+    board(spread, picks, showPosition),
     ...spread.positions.map((_, index) => position(cards, index)),
     el("div", { className: "actions" }, restart, save),
   );

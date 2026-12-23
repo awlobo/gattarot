@@ -2,6 +2,8 @@ export interface Spread {
   id: string;
   name: string;
   positions: { name: string; meaning: string }[];
+  /** [column, row] of each position, in half-card rows. Defaults to a single row. */
+  layout?: [number, number][];
 }
 
 export const spreads: Spread[] = [
@@ -51,6 +53,7 @@ export const spreads: Spread[] = [
   {
     id: "cruz-celta",
     name: "La cruz celta",
+    layout: [[2, 3], [2, 5], [1, 4], [3, 4], [2, 1], [2, 7], [4, 7], [4, 5], [4, 3], [4, 1]],
     positions: [
       { name: "Tú", meaning: "Cómo te sientes y cómo actúas ahora mismo." },
       { name: "Desafíos", meaning: "El reto que tienes delante. No tiene por qué ser malo, pero hay que afrontarlo para avanzar." },

@@ -137,3 +137,58 @@ button:disabled {
   color: var(--muted);
   margin-top: 0;
 }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 5.5rem));
+  grid-auto-rows: 3.75rem;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+button.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.25rem;
+  border: 2px solid var(--accent);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.7rem;
+  line-height: 1.15;
+  overflow: hidden;
+}
+
+button.tile.empty {
+  border: 2px dashed var(--border);
+  color: var(--muted);
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--accent);
+}
+
+.face.reversed {
+  transform: rotate(180deg);
+}
+
+.face svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  fill: currentColor;
+}
+
+.face .hole {
+  fill: var(--panel);
+}
+
+.position,
+.flag {
+  color: var(--muted);
+}
