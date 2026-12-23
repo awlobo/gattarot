@@ -192,3 +192,12 @@ button.tile.empty {
 .flag {
   color: var(--muted);
 }
+
+.search-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.draw {
+  flex-shrink: 0;
+}

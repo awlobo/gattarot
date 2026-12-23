@@ -83,7 +83,14 @@ function position(cards: Card[], index: number): HTMLElement {
         results.append(el("li", { className: "hint" }, "Ninguna carta coincide."));
       }
     });
-    section.append(input, results);
+    const draw = el("button", { type: "button", className: "draw" }, "Al azar");
+    draw.addEventListener("click", () => {
+      const available = cards.filter((card) => !picks.some((p) => p.card === card));
+      pick.card = available[Math.floor(Math.random() * available.length)];
+      pick.reversed = Math.random() < 0.5;
+      render();
+    });
+    section.append(el("div", { className: "search-row" }, input, draw), results);
     return section;
   }
 
